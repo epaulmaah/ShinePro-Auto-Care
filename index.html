@@ -3,32 +3,267 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShinePro Auto Care</title>
+  <title>ShinePro Auto Care — wash & detailing in Port Harcourt</title>
+  <meta name="description" content="ShinePro Auto Care washes & details cars in Port Harcourt. Clear packages, careful hands & easy online booking.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <!-- nav -->
-  <nav>
-    <a href="index.html">home</a>
-    <a href="pages/packages.html">packages</a>
-    <a href="pages/gallery.html">gallery</a>
-    <a href="pages/booking.html">booking</a>
-    <a href="pages/appointments.html">my appointments</a>
-    <a href="pages/contact.html">contact</a>
-  </nav>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="index.html" class="brand" aria-label="ShinePro Auto Care home">
+        <span class="brand-name">shinepro</span>
+        <span class="brand-note">auto care</span>
+      </a>
 
-  <!-- intro -->
-  <h1>ShinePro Auto Care</h1>
-  <p>we clean & detail cars. explore our packages, see real transformations & book online.</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
+        menu
+      </button>
 
-  <a href="pages/booking.html">book now</a>
+      <nav class="site-menu" id="site-menu" aria-label="main">
+        <a href="pages/packages.html">packages</a>
+        <a href="pages/gallery.html">gallery</a>
+        <a href="pages/appointments.html">my appointments</a>
+        <a href="pages/contact.html">contact</a>
+        <a class="menu-cta" href="pages/booking.html">book now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- hero -->
+    <section>
+      <div class="mx-auto max-w-[1200px] px-5 pt-16 pb-14 lg:pt-28 lg:pb-24">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-8" data-reveal>
+            <p class="label">port harcourt &middot; wash and detailing</p>
+            <h1 class="display mt-6 text-[clamp(3rem,8vw,7rem)]">
+              A quieter<br>
+              kind of <em>clean.</em>
+            </h1>
+          </div>
+
+          <div class="lg:col-span-4" data-reveal>
+            <p class="max-w-[24rem] text-[0.95rem] leading-relaxed text-[var(--quiet)]">
+              We wash and detail cars with patience. clear packages, careful hands
+              and a finish you can see up close.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a class="btn btn-dark" href="pages/booking.html">Book an appointment <span aria-hidden="true">&nearr;</span></a>
+              <a class="btn btn-line" href="pages/packages.html">View packages</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-strip">
+        <div class="mx-auto flex max-w-[1200px] flex-wrap gap-x-10 gap-y-2 px-5 py-4 text-[0.72rem] tracking-[0.14em] text-[var(--quiet)]">
+          <span>hand wash</span>
+          <span>interior detail</span>
+          <span>polish and wax</span>
+          <span>glass and trim</span>
+          <span class="sm:ml-auto">by appointment</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- company introduction -->
+    <section class="intro-band">
+      <div class="mx-auto max-w-[1200px] px-5 py-20 lg:py-28">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <p class="label lg:col-span-2" data-reveal>01 / introduction</p>
+
+          <div class="lg:col-span-10">
+            <h2 class="display max-w-[20ch] text-[clamp(2rem,4.6vw,3.8rem)]" data-reveal>
+              We treat every car like it's the only one in the room.
+            </h2>
+
+            <div class="mt-9 grid max-w-[54rem] gap-6 text-[0.95rem] leading-relaxed text-[var(--quiet)] md:grid-cols-2 md:gap-12" data-reveal>
+              <p>
+                ShinePro Auto Care is a car wash and detailing studio in Port Harcourt.
+                We take the time to clean what most washes rush past, from the panels
+                and seams to the inside of the glass.
+              </p>
+              <p>
+                Start with a simple exterior wash or go all the way to a full detail
+                with polish and wax. pick a package, pick a time, &and we'll take it
+                from there.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- featured services -->
+    <section class="band-dark" id="services">
+      <div class="mx-auto max-w-[1200px] px-5 py-20 lg:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="label label-light">02 / services</p>
+            <h2 class="display mt-5 max-w-[16ch] text-[clamp(2.2rem,5vw,4.2rem)]">
+              Three ways to leave it <em>spotless.</em>
+            </h2>
+          </div>
+
+          <a class="text-link text-[var(--canvas)]" href="pages/packages.html">all packages &nearr;</a>
+        </div>
+
+        <ul class="service-list mt-14">
+          <li>
+            <a class="service-row" href="pages/packages.html">
+              <span class="service-num">01</span>
+              <span class="service-name">basic wash</span>
+              <span class="service-desc">exterior wash and dry</span>
+              <span class="service-price">N10,000</span>
+              <span class="service-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="service-row" href="pages/packages.html">
+              <span class="service-num">02</span>
+              <span class="service-name">full detail</span>
+              <span class="service-desc">interior &and exterior deep clean</span>
+              <span class="service-price">N100,000</span>
+              <span class="service-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+          </li>
+          <li>
+            <a class="service-row" href="pages/packages.html">
+              <span class="service-num">03</span>
+              <span class="service-name">premium detail</span>
+              <span class="service-desc">full detail plus polish &and wax</span>
+              <span class="service-price">N300,000</span>
+              <span class="service-arrow" aria-hidden="true">&nearr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- why choose shinepro -->
+    <section class="intro-band">
+      <div class="mx-auto max-w-[1200px] px-5 py-20 lg:py-28">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <p class="label lg:col-span-2" data-reveal>03 / why shinepro</p>
+          <div class="lg:col-span-10" data-reveal>
+            <h2 class="display max-w-[18ch] text-[clamp(2rem,4.6vw,3.8rem)]">
+              Fewer surprises.<br>
+              Better <em>finishes.</em>
+            </h2>
+          </div>
+        </div>
+
+        <div class="why-grid mt-12" data-reveal>
+          <div class="why-cell">
+            <p class="label">01</p>
+            <h3 class="mt-8 text-[0.98rem] font-medium">clear packages</h3>
+            <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
+              three simple tiers, one honest price. no add-on guesswork when you arrive.
+            </p>
+          </div>
+
+          <div class="why-cell">
+            <p class="label">02</p>
+            <h3 class="mt-8 text-[0.98rem] font-medium">book online</h3>
+            <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
+              pick a package, vehicle, date and time. your appointment is saved for you.
+            </p>
+          </div>
+
+          <div class="why-cell">
+            <p class="label">03</p>
+            <h3 class="mt-8 text-[0.98rem] font-medium">see the work</h3>
+            <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
+              before and after photos show the difference a careful clean makes.
+            </p>
+          </div>
+
+          <div class="why-cell">
+            <p class="label">04</p>
+            <h3 class="mt-8 text-[0.98rem] font-medium">local and easy</h3>
+            <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
+              right on eneka road in port harcourt, ready when you are.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- book or browse packages -->
+    <section class="band-dark">
+      <div class="mx-auto max-w-[1200px] px-5 py-20 text-center lg:py-28">
+        <p class="label label-light" data-reveal>04 / next</p>
+        <h2 class="display mx-auto mt-6 max-w-[16ch] text-[clamp(2.6rem,6vw,5rem)]" data-reveal>
+          Ready when <em>you are.</em>
+        </h2>
+        <p class="mx-auto mt-6 max-w-[32rem] text-[0.95rem] leading-relaxed text-[var(--soft)]" data-reveal>
+          choose a package or go straight to booking. we'll take it from there.
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-3" data-reveal>
+          <a class="btn btn-light" href="pages/booking.html">book an appointment <span aria-hidden="true">&nearr;</span></a>
+          <a class="btn btn-line-light" href="pages/packages.html">see packages</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- footer -->
-  <footer>
-    <p>&copy; 2026 shinepro autocare</p>
+  <footer class="site-footer">
+    <div class="mx-auto max-w-[1200px] px-5">
+      <div class="grid gap-10 border-b border-[var(--line-dark)] pb-12 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="brand-name text-[var(--canvas)]">shinepro</p>
+          <p class="mt-3 max-w-[14rem] text-[0.86rem] leading-relaxed">
+            wash and detailing for cars that deserve a slower kind of care.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">explore</p>
+          <div class="footer-links">
+            <a href="pages/packages.html">packages</a>
+            <a href="pages/gallery.html">gallery</a>
+            <a href="pages/booking.html">booking</a>
+            <a href="pages/appointments.html">my appointments</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-heading">visit</p>
+          <p class="text-[0.86rem] leading-relaxed">
+            123 eneka road<br>
+            port harcourt
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">contact</p>
+          <div class="footer-links">
+            <a href="tel:+2341234567">(+234) 913-543-3898</a>
+            <a href="mailto:hello@shineproautocare.com">hello@shineproautocare.com</a>
+            <a href="pages/contact.html">contact page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between gap-4 pt-6 text-[0.72rem] text-[#7c7870]">
+        <p>&copy; 2026 ShinePro AutoCare</p>
+        <p>wash and detailing &middot; port harcourt</p>
+      </div>
+    </div>
   </footer>
+
+  <script src="js/main.js"></script>
 
 </body>
 </html>
