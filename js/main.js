@@ -74,4 +74,141 @@ document.addEventListener("DOMContentLoaded", function () {
     range.addEventListener("input", update);
     update();
   });
+
+  // booking form: check the fields, then show a confirmation
+  const bookingForm = document.querySelector("#booking-form");
+
+  if (bookingForm) {
+    const fields = bookingForm.querySelectorAll("input, select");
+    const confirmation = document.querySelector("#booking-confirmation");
+    const confirmationHeading = document.querySelector("#confirmation-heading");
+    const dateInput = bookingForm.querySelector('input[name="date"]');
+    const timeInput = bookingForm.querySelector('input[name="time"]');
+    const nameInput = bookingForm.querySelector('input[name="name"]');
+    const phoneInput = bookingForm.querySelector('input[name="phone"]');
+    const emailInput = bookingForm.querySelector('input[name="email"]');
+    const bookAnother = document.querySelector("#book-another");
+
+    // today's date, so past days can't be picked
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    const todayText = yyyy + "-" + mm + "-" + dd;
+    dateInput.min = todayText;
+
+    function showError(field, message) {
+      const wrapper = field.closest(".field");
+      wrapper.classList.add("has-error");
+      wrapper.querySelector(".field-error").textContent = message;
+      field.setAttribute("aria-invalid", "true");
+    }
+
+    function clearError(field) {
+      const wrapper = field.closest(".field");
+      wrapper.classList.remove("has-error");
+      wrapper.querySelector(".field-error").textContent = "";
+      field.removeAttribute("aria-invalid");
+    }
+
+    function checkField(field) {
+      const value = field.value.trim();
+
+      if (!value) {
+        showError(field, field.tagName === "SELECT" ? "please choose an option." : "please fill this in.");
+        return false;
+      }
+
+      if (field.name === "name" && value.length < 2) {
+        showError(field, "please enter your name.");
+        return false;
+      }
+
+      if (field.name === "phone" && !/^[+()\-\s0-9]{7,}$/.test(value)) {
+        showError(field, "please enter a valid phone number.");
+        return false;
+      }
+
+      if (field.name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        showError(field, "please enter a valid email address.");
+        return false;
+      }
+
+      if (field.name === "date" && value < todayText) {
+        showError(field, "please choose today or a later date.");
+        return false;
+      }
+
+      clearError(field);
+      return true;
+    }
+
+    // clear a field's error as soon as it is edited
+    fields.forEach(function (field) {
+      field.addEventListener("input", function () {
+        clearError(field);
+      });
+
+      field.addEventListener("change", function () {
+        clearError(field);
+      });
+    });
+
+    bookingForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      let firstInvalid = null;
+
+      fields.forEach(function (field) {
+        const isValid = checkField(field);
+        if (!isValid && firstInvalid === null) {
+          firstInvalid = field;
+        }
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      // fill in the confirmation from the form
+      const packageField = bookingForm.querySelector('select[name="package"]');
+      const vehicleField = bookingForm.querySelector('select[name="vehicle"]');
+      const chosenDate = new Date(dateInput.value + "T12:00:00");
+      const chosenTime = new Date("2000-01-01T" + timeInput.value);
+      const fullName = nameInput.value.trim();
+
+      document.querySelector("#confirm-name").textContent = fullName.split(" ")[0];
+      document.querySelector("#confirm-package").textContent = packageField.options[packageField.selectedIndex].text;
+      document.querySelector("#confirm-vehicle").textContent = vehicleField.options[vehicleField.selectedIndex].text;
+      document.querySelector("#confirm-date").textContent = chosenDate.toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+      document.querySelector("#confirm-time").textContent = chosenTime.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+      });
+      document.querySelector("#confirm-fullname").textContent = fullName;
+      document.querySelector("#confirm-phone").textContent = phoneInput.value.trim();
+      document.querySelector("#confirm-email").textContent = emailInput.value.trim();
+
+      bookingForm.hidden = true;
+      confirmation.hidden = false;
+      confirmationHeading.focus();
+    });
+
+    // go back to a blank form
+    if (bookAnother) {
+      bookAnother.addEventListener("click", function () {
+        bookingForm.reset();
+        fields.forEach(clearError);
+        confirmation.hidden = true;
+        bookingForm.hidden = false;
+        bookingForm.querySelector("select").focus();
+      });
+    }
+  }
 });
