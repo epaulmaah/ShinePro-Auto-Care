@@ -79,7 +79,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const bookingForm = document.querySelector("#booking-form");
 
   if (bookingForm) {
-    const fields = bookingForm.querySelectorAll("input, select");
+    const controls = bookingForm.querySelectorAll("input, select");
+    const fields = bookingForm.querySelectorAll("input:not([type='radio']), select");
+    const vehicleField = bookingForm.querySelector(".vehicle-field");
+    const vehicleRadios = bookingForm.querySelectorAll('input[name="vehicle"]');
     const confirmation = document.querySelector("#booking-confirmation");
     const confirmationHeading = document.querySelector("#confirmation-heading");
     const dateInput = bookingForm.querySelector('input[name="date"]');
@@ -88,6 +91,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const phoneInput = bookingForm.querySelector('input[name="phone"]');
     const emailInput = bookingForm.querySelector('input[name="email"]');
     const bookAnother = document.querySelector("#book-another");
+
+    function getVehicle() {
+      return bookingForm.querySelector('input[name="vehicle"]:checked');
+    }
+
+    // keep the selected card in sync with the radio group
+    function markVehicle() {
+      vehicleRadios.forEach(function (radio) {
+        radio.closest(".vehicle-card").classList.toggle("is-selected", radio.checked);
+      });
+    }
+
+    markVehicle();
 
     // today's date, so past days can't be picked
     const today = new Date();
@@ -143,6 +159,20 @@ document.addEventListener("DOMContentLoaded", function () {
       return true;
     }
 
+    function checkVehicle() {
+      if (getVehicle()) {
+        vehicleField.classList.remove("has-error");
+        vehicleField.querySelector(".field-error").textContent = "";
+        vehicleField.removeAttribute("aria-invalid");
+        return true;
+      }
+
+      vehicleField.classList.add("has-error");
+      vehicleField.querySelector(".field-error").textContent = "please choose a vehicle.";
+      vehicleField.setAttribute("aria-invalid", "true");
+      return false;
+    }
+
     // clear a field's error as soon as it is edited
     fields.forEach(function (field) {
       field.addEventListener("input", function () {
@@ -154,15 +184,40 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     });
 
+    // picking a vehicle clears the group error
+    vehicleRadios.forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        markVehicle();
+        vehicleField.classList.remove("has-error");
+        vehicleField.querySelector(".field-error").textContent = "";
+        vehicleField.removeAttribute("aria-invalid");
+      });
+    });
+
     bookingForm.addEventListener("submit", function (event) {
       event.preventDefault();
 
       let firstInvalid = null;
+      let vehicleChecked = false;
 
-      fields.forEach(function (field) {
-        const isValid = checkField(field);
-        if (!isValid && firstInvalid === null) {
-          firstInvalid = field;
+      controls.forEach(function (control) {
+        // the vehicle radios are checked once, as a group
+        if (control.type === "radio") {
+          if (vehicleChecked) {
+            return;
+          }
+
+          vehicleChecked = true;
+
+          if (!checkVehicle() && firstInvalid === null) {
+            firstInvalid = vehicleRadios[0];
+          }
+
+          return;
+        }
+
+        if (!checkField(control) && firstInvalid === null) {
+          firstInvalid = control;
         }
       });
 
@@ -173,14 +228,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // fill in the confirmation from the form
       const packageField = bookingForm.querySelector('select[name="package"]');
-      const vehicleField = bookingForm.querySelector('select[name="vehicle"]');
+      const vehicleChoice = getVehicle();
+      const vehicleCard = vehicleChoice.closest(".vehicle-card");
       const chosenDate = new Date(dateInput.value + "T12:00:00");
       const chosenTime = new Date("2000-01-01T" + timeInput.value);
       const fullName = nameInput.value.trim();
 
       document.querySelector("#confirm-name").textContent = fullName.split(" ")[0];
       document.querySelector("#confirm-package").textContent = packageField.options[packageField.selectedIndex].text;
-      document.querySelector("#confirm-vehicle").textContent = vehicleField.options[vehicleField.selectedIndex].text;
+      document.querySelector("#confirm-vehicle").textContent = vehicleCard.querySelector(".vehicle-card-name").textContent;
       document.querySelector("#confirm-date").textContent = chosenDate.toLocaleDateString("en-GB", {
         weekday: "long",
         day: "numeric",
@@ -205,6 +261,10 @@ document.addEventListener("DOMContentLoaded", function () {
       bookAnother.addEventListener("click", function () {
         bookingForm.reset();
         fields.forEach(clearError);
+        markVehicle();
+        vehicleField.classList.remove("has-error");
+        vehicleField.querySelector(".field-error").textContent = "";
+        vehicleField.removeAttribute("aria-invalid");
         confirmation.hidden = true;
         bookingForm.hidden = false;
         bookingForm.querySelector("select").focus();

@@ -495,6 +495,138 @@ body {
   display: block;
 }
 
+/* vehicle picker */
+.vehicle-field {
+  gap: 0.55rem;
+}
+
+.vehicle-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.field-title {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--quiet);
+}
+
+.vehicle-note {
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--quiet);
+}
+
+.vehicle-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .vehicle-picker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vehicle-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vehicle-card:hover {
+  border-color: #b7b0a4;
+}
+
+.vehicle-card-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e6e1d8;
+}
+
+.vehicle-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(1) contrast(1.04);
+  opacity: 0.82;
+  transition: opacity 0.25s ease, transform 0.45s ease;
+}
+
+.vehicle-card:hover .vehicle-card-media img {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.vehicle-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border-top: 1px solid var(--line);
+}
+
+.vehicle-card-name {
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.vehicle-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--quiet);
+  border-radius: 999px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.vehicle-card input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vehicle-card.is-selected {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.vehicle-card.is-selected .vehicle-card-media img {
+  opacity: 1;
+}
+
+.vehicle-card.is-selected .vehicle-dot {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.vehicle-card:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.vehicle-field.has-error .vehicle-picker {
+  outline: 1px solid var(--error);
+  outline-offset: 4px;
+}
+
 .booking-confirmation {
   border: 1px solid var(--ink);
   padding: clamp(1.6rem, 4vw, 2.8rem);

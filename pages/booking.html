@@ -85,18 +85,81 @@
                     <p class="field-error"></p>
                   </div>
 
-                  <div class="field sm:col-span-2">
-                    <label for="vehicle">vehicle</label>
-                    <select id="vehicle" name="vehicle">
-                      <option value="">select a vehicle</option>
-                      <option value="sedan">sedan</option>
-                      <option value="suv">suv</option>
-                      <option value="pickup">pickup</option>
-                      <option value="coupe">coupe</option>
-                      <option value="van">van</option>
-                      <option value="other">other</option>
-                    </select>
-                    <p class="field-error"></p>
+                  <div class="field vehicle-field sm:col-span-2">
+                    <div class="vehicle-head">
+                      <p class="field-title" id="vehicle-title">vehicle</p>
+                      <p class="vehicle-note">example photos &middot; unsplash</p>
+                    </div>
+
+                    <div class="vehicle-picker" role="radiogroup" aria-labelledby="vehicle-title" aria-describedby="vehicle-error">
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="sedan">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-sedan.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">sedan</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="suv">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-suv.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">suv</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="pickup">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-pickup.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">pickup</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="coupe">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-coupe.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">coupe</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="van">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-van.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">van</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="other">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-other.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">other</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+
+                    <p class="field-error" id="vehicle-error"></p>
                   </div>
                 </div>
               </fieldset>
