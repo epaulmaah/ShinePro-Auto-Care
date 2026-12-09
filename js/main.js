@@ -41,4 +41,18 @@ document.addEventListener("DOMContentLoaded", function () {
       watcher.observe(block);
     });
   }
+
+  // pre-select a package when the visitor comes from a package card
+  const packageSelect = document.querySelector('select[name="package"]');
+  const wantedPackage = new URLSearchParams(window.location.search).get("package");
+
+  if (packageSelect && wantedPackage) {
+    const match = [...packageSelect.options].find(function (option) {
+      return option.value === wantedPackage;
+    });
+
+    if (match) {
+      packageSelect.value = wantedPackage;
+    }
+  }
 });
