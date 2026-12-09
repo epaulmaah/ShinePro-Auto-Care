@@ -833,6 +833,26 @@ body {
   overflow-wrap: anywhere;
 }
 
+.appointment-cancel {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.45rem 0.9rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--quiet);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.appointment-cancel:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
 .appointments-empty {
   border: 1px solid var(--line);
   padding: clamp(1.6rem, 4vw, 2.8rem);

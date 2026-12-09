@@ -451,16 +451,22 @@ document.addEventListener("DOMContentLoaded", function () {
   if (appointmentList) {
     const emptyState = document.querySelector("#appointments-empty");
     const template = document.querySelector("#appointment-template");
-    const appointments = getAppointments();
 
-    // show the next appointment first
-    appointments.sort(function (a, b) {
-      return (a.date + "T" + a.time).localeCompare(b.date + "T" + b.time);
-    });
+    // draw the whole list fresh from localstorage
+    function renderAppointments() {
+      appointmentList.innerHTML = "";
+      const appointments = getAppointments();
 
-    if (appointments.length === 0) {
-      emptyState.hidden = false;
-    } else {
+      // show the next appointment first
+      appointments.sort(function (a, b) {
+        return (a.date + "T" + a.time).localeCompare(b.date + "T" + b.time);
+      });
+
+      if (appointments.length === 0) {
+        emptyState.hidden = false;
+        return;
+      }
+
       emptyState.hidden = true;
 
       appointments.forEach(function (appointment) {
@@ -485,8 +491,33 @@ document.addEventListener("DOMContentLoaded", function () {
         reference.textContent = "ref " + appointment.id.slice(-8);
         reference.setAttribute("title", appointment.id);
 
+        // take this appointment out of localstorage after a yes
+        const cancelButton = card.querySelector(".appointment-cancel");
+
+        cancelButton.addEventListener("click", function () {
+          const confirmed = window.confirm(
+            "cancel this appointment? this cannot be undone."
+          );
+
+          if (!confirmed) {
+            return;
+          }
+
+          const remaining = getAppointments().filter(function (saved) {
+            return saved.id !== appointment.id;
+          });
+
+          if (saveAppointments(remaining)) {
+            renderAppointments();
+          } else {
+            window.alert("could not update your appointments. please try again.");
+          }
+        });
+
         appointmentList.appendChild(card);
       });
     }
+
+    renderAppointments();
   }
 });
