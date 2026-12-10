@@ -55,4 +55,23 @@ document.addEventListener("DOMContentLoaded", function () {
       packageSelect.value = wantedPackage;
     }
   }
+
+  // before & after sliders on the gallery page
+  const compares = document.querySelectorAll(".compare");
+
+  compares.forEach(function (compare) {
+    const range = compare.querySelector(".compare-range");
+    const after = compare.querySelector(".compare-after");
+    const line = compare.querySelector(".compare-line");
+
+    function update() {
+      const value = Number(range.value);
+      after.style.clipPath = "inset(0 0 0 " + value + "%)";
+      line.style.left = value + "%";
+      range.setAttribute("aria-valuetext", value + "% after");
+    }
+
+    range.addEventListener("input", update);
+    update();
+  });
 });
