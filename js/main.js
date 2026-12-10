@@ -42,6 +42,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // hold the hero video still for visitors who ask for less motion
+  const heroVideo = document.querySelector(".hero-video");
+
+  if (heroVideo && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+  }
+
   // ---- appointments saved in the browser ----
   const STORAGE_KEY = "shineproAppointments";
 

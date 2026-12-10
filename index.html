@@ -40,32 +40,36 @@
   <main>
 
     <!-- hero -->
-    <section>
-      <div class="mx-auto max-w-[1200px] px-5 pt-16 pb-14 lg:pt-28 lg:pb-24">
-        <div class="grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div class="lg:col-span-8" data-reveal>
-            <p class="label">port harcourt &middot; wash and detailing</p>
-            <h1 class="display mt-6 text-[clamp(3rem,8vw,7rem)]">
-              A quieter<br>
-              kind of <em>clean.</em>
-            </h1>
-          </div>
+    <section class="hero">
+      <video class="hero-video" src="assets/images/hero-video.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-          <div class="lg:col-span-4" data-reveal>
-            <p class="max-w-[24rem] text-[0.95rem] leading-relaxed text-[var(--quiet)]">
-              We wash and detail cars with patience. clear packages, careful hands
-              and a finish you can see up close.
-            </p>
-            <div class="mt-8 flex flex-wrap gap-3">
-              <a class="btn btn-dark" href="pages/booking.html">Book an appointment <span aria-hidden="true">&nearr;</span></a>
-              <a class="btn btn-line" href="pages/packages.html">View packages</a>
+      <div class="hero-body">
+        <div class="mx-auto w-full max-w-[1200px] px-5 py-16 lg:py-20">
+          <div class="grid gap-12 lg:grid-cols-12 lg:items-end">
+            <div class="lg:col-span-8" data-reveal>
+              <h1 class="display mt-6 text-[clamp(3rem,8vw,7rem)]">
+                A quieter<br>
+                kind of <em>clean.</em>
+              </h1>
+            </div>
+
+            <div class="lg:col-span-4" data-reveal>
+              <p class="max-w-[24rem] text-[0.95rem] leading-relaxed">
+                We wash and detail cars with patience. clear packages, careful hands
+                and a finish you can see up close.
+              </p>
+              <div class="mt-8 flex flex-wrap gap-3">
+                <a class="btn btn-light" href="pages/booking.html">Book an appointment</a>
+                <a class="btn btn-line-light" href="pages/packages.html">View packages</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="hero-strip">
-        <div class="mx-auto flex max-w-[1200px] flex-wrap gap-x-10 gap-y-2 px-5 py-4 text-[0.72rem] tracking-[0.14em] text-[var(--quiet)]">
+        <div class="mx-auto flex max-w-[1200px] flex-wrap gap-x-10 gap-y-2 px-5 py-4 text-[0.72rem] tracking-[0.14em]">
           <span>hand wash</span>
           <span>interior detail</span>
           <span>polish and wax</span>
@@ -78,10 +82,8 @@
     <!-- company introduction -->
     <section class="intro-band">
       <div class="mx-auto max-w-[1200px] px-5 py-20 lg:py-28">
-        <div class="grid gap-10 lg:grid-cols-12">
-          <p class="label lg:col-span-2" data-reveal>01 / introduction</p>
-
-          <div class="lg:col-span-10">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div class="lg:col-span-7">
             <h2 class="display max-w-[20ch] text-[clamp(2rem,4.6vw,3.8rem)]" data-reveal>
               We treat every car like it's the only one in the room.
             </h2>
@@ -99,16 +101,25 @@
               </p>
             </div>
           </div>
+
+          <figure class="section-figure lg:col-span-5" data-reveal>
+            <img src="assets/images/gallery-detail-after.webp"
+                 alt="A red coupe parked against a stone building after a full detail"
+                 width="900" height="1241" loading="lazy">
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- featured services -->
-    <section class="band-dark" id="services">
+    <section class="section-photo" id="services">
+      <img class="section-photo-img" src="assets/images/vehicles/vehicle-coupe.webp"
+           alt="" width="800" height="533" loading="lazy" aria-hidden="true">
+      <div class="section-photo-scrim" aria-hidden="true"></div>
+
       <div class="mx-auto max-w-[1200px] px-5 py-20 lg:py-28">
         <div class="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p class="label label-light">02 / services</p>
             <h2 class="display mt-5 max-w-[16ch] text-[clamp(2.2rem,5vw,4.2rem)]">
               Three ways to leave it <em>spotless.</em>
             </h2>
@@ -152,47 +163,48 @@
     <!-- why choose shinepro -->
     <section class="intro-band">
       <div class="mx-auto max-w-[1200px] px-5 py-20 lg:py-28">
-        <div class="grid gap-10 lg:grid-cols-12">
-          <p class="label lg:col-span-2" data-reveal>03 / why shinepro</p>
-          <div class="lg:col-span-10" data-reveal>
-            <h2 class="display max-w-[18ch] text-[clamp(2rem,4.6vw,3.8rem)]">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          <figure class="section-figure section-figure-left lg:col-span-5" data-reveal>
+            <img src="assets/images/gallery-wash-after.webp"
+                 alt="A silver coupe photographed at dusk after a wash"
+                 width="1400" height="1750" loading="lazy">
+          </figure>
+
+          <div class="lg:col-span-7">
+            <h2 class="display max-w-[18ch] text-[clamp(2rem,4.6vw,3.8rem)]" data-reveal>
               Fewer surprises.<br>
               Better <em>finishes.</em>
             </h2>
-          </div>
-        </div>
 
-        <div class="why-grid mt-12" data-reveal>
-          <div class="why-cell">
-            <p class="label">01</p>
-            <h3 class="mt-8 text-[0.98rem] font-medium">clear packages</h3>
-            <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
-              three simple tiers, one honest price. no add-on guesswork when you arrive.
-            </p>
-          </div>
+            <div class="why-grid why-grid-compact mt-10" data-reveal>
+              <div class="why-cell">
+                <h3 class="mt-8 text-[0.98rem] font-medium">clear packages</h3>
+                <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
+                  three simple tiers, one honest price. no add-on guesswork when you arrive.
+                </p>
+              </div>
 
-          <div class="why-cell">
-            <p class="label">02</p>
-            <h3 class="mt-8 text-[0.98rem] font-medium">book online</h3>
-            <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
-              pick a package, vehicle, date and time. your appointment is saved for you.
-            </p>
-          </div>
+              <div class="why-cell">
+                <h3 class="mt-8 text-[0.98rem] font-medium">book online</h3>
+                <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
+                  pick a package, vehicle, date and time. your appointment is saved for you.
+                </p>
+              </div>
 
-          <div class="why-cell">
-            <p class="label">03</p>
-            <h3 class="mt-8 text-[0.98rem] font-medium">see the work</h3>
-            <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
-              before and after photos show the difference a careful clean makes.
-            </p>
-          </div>
+              <div class="why-cell">
+                <h3 class="mt-8 text-[0.98rem] font-medium">see the work</h3>
+                <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
+                  before and after photos show the difference a careful clean makes.
+                </p>
+              </div>
 
-          <div class="why-cell">
-            <p class="label">04</p>
-            <h3 class="mt-8 text-[0.98rem] font-medium">local and easy</h3>
-            <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
-              right on eneka road in port harcourt, ready when you are.
-            </p>
+              <div class="why-cell">
+                <h3 class="mt-8 text-[0.98rem] font-medium">local and easy</h3>
+                <p class="mt-3 text-[0.88rem] leading-relaxed text-[var(--quiet)]">
+                  right on eneka road in port harcourt, ready when you are.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -201,15 +213,11 @@
     <!-- book or browse packages -->
     <section class="band-dark">
       <div class="mx-auto max-w-[1200px] px-5 py-20 text-center lg:py-28">
-        <p class="label label-light" data-reveal>04 / next</p>
         <h2 class="display mx-auto mt-6 max-w-[16ch] text-[clamp(2.6rem,6vw,5rem)]" data-reveal>
           Ready when <em>you are.</em>
         </h2>
-        <p class="mx-auto mt-6 max-w-[32rem] text-[0.95rem] leading-relaxed text-[var(--soft)]" data-reveal>
-          choose a package or go straight to booking. we'll take it from there.
-        </p>
         <div class="mt-9 flex flex-wrap justify-center gap-3" data-reveal>
-          <a class="btn btn-light" href="pages/booking.html">book an appointment <span aria-hidden="true">&nearr;</span></a>
+          <a class="btn btn-light" href="pages/booking.html">book an appointment</a>
           <a class="btn btn-line-light" href="pages/packages.html">see packages</a>
         </div>
       </div>

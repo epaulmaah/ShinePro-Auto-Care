@@ -40,11 +40,15 @@
   <main>
 
     <!-- page head -->
-    <section class="page-head">
+    <section class="page-head section-photo">
+      <img class="section-photo-img" src="../assets/images/hero-booking.jpg"
+           alt="" width="1600" height="900" loading="lazy" aria-hidden="true">
+      <div class="section-photo-scrim" aria-hidden="true"></div>
+
       <div class="mx-auto max-w-[1200px] px-5 pt-16 pb-14 lg:pt-28 lg:pb-20">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div class="lg:col-span-8" data-reveal>
-            <p class="label">booking &middot; appointment</p>
+            <p class="label label-light">booking &middot; appointment</p>
             <h1 class="display mt-6 text-[clamp(2.8rem,7vw,6rem)]">
               book your<br>
               <em>visit.</em>
@@ -52,7 +56,7 @@
           </div>
 
           <div class="lg:col-span-4" data-reveal>
-            <p class="max-w-[24rem] text-[0.95rem] leading-relaxed text-[var(--quiet)]">
+            <p class="max-w-[24rem] text-[0.95rem] leading-relaxed text-[var(--soft)]">
               choose a package &amp; a vehicle, pick a date &amp; time, then leave your
               details. it takes a minute.
             </p>
@@ -207,7 +211,7 @@
               </fieldset>
 
               <div class="mt-10 flex flex-wrap items-center gap-5">
-                <button class="btn btn-dark" type="submit">confirm booking <span aria-hidden="true">&nearr;</span></button>
+                <button class="btn btn-dark" type="submit">confirm booking </button>
                 <p class="text-[0.75rem] text-[var(--quiet)]">all fields are required.</p>
               </div>
             </form>
