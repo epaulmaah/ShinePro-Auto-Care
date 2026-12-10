@@ -3,50 +3,331 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Booking | ShinePro Auto Care</title>
+  <title>Booking — ShinePro Auto Care</title>
+  <meta name="description" content="Book a car wash or detailing appointment with ShinePro Auto Care. Choose a package, vehicle, date &amp; time.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
 
-  <nav>
-    <a href="../index.html">home</a>
-    <a href="packages.html">packages</a>
-    <a href="gallery.html">gallery</a>
-    <a href="booking.html">booking</a>
-    <a href="appointments.html">my appointments</a>
-    <a href="contact.html">contact</a>
-  </nav>
+  <!-- nav -->
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a href="../index.html" class="brand" aria-label="ShinePro Auto Care home">
+        <span class="brand-name">shinepro</span>
+        <span class="brand-note">auto care</span>
+      </a>
 
-  <h1>Book an Appointment</h1>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">
+        menu
+      </button>
 
-  <form>
-    <label>package
-      <select name="package">
-        <option value="basic-wash">Basic Wash</option>
-        <option value="full-detail">Full Detail</option>
-        <option value="premium-detail">Premium Detail</option>
-      </select>
-    </label>
+      <nav class="site-menu" id="site-menu" aria-label="main">
+        <a href="packages.html">packages</a>
+        <a href="gallery.html">gallery</a>
+        <a href="appointments.html">my appointments</a>
+        <a href="contact.html">contact</a>
+        <a class="menu-cta" href="booking.html" aria-current="page">book now</a>
+      </nav>
+    </div>
+  </header>
 
-    <label>vehicle
-      <input type="text" name="vehicle">
-    </label>
+  <main>
 
-    <label>date
-      <input type="date" name="date">
-    </label>
+    <!-- page head -->
+    <section class="page-head">
+      <div class="mx-auto max-w-[1200px] px-5 pt-16 pb-14 lg:pt-28 lg:pb-20">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-8" data-reveal>
+            <p class="label">booking &middot; appointment</p>
+            <h1 class="display mt-6 text-[clamp(2.8rem,7vw,6rem)]">
+              book your<br>
+              <em>visit.</em>
+            </h1>
+          </div>
 
-    <label>time
-      <input type="time" name="time">
-    </label>
+          <div class="lg:col-span-4" data-reveal>
+            <p class="max-w-[24rem] text-[0.95rem] leading-relaxed text-[var(--quiet)]">
+              choose a package &amp; a vehicle, pick a date &amp; time, then leave your
+              details. it takes a minute.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <button type="submit">book</button>
-  </form>
+    <!-- form -->
+    <section>
+      <div class="mx-auto max-w-[1200px] px-5 py-16 lg:py-24">
+        <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+
+          <div class="lg:col-span-7">
+
+            <form id="booking-form" novalidate>
+
+              <fieldset>
+                <legend class="label">01 / package &amp; vehicle</legend>
+
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div class="field sm:col-span-2">
+                    <label for="package">package</label>
+                    <select id="package" name="package">
+                      <option value="">select a package</option>
+                      <option value="basic-wash">basic wash &mdash; N10,000</option>
+                      <option value="full-detail">full detail &mdash; N100,000</option>
+                      <option value="premium-detail">premium detail &mdash; N300,000</option>
+                    </select>
+                    <p class="field-error"></p>
+                  </div>
+
+                  <div class="field vehicle-field sm:col-span-2">
+                    <div class="vehicle-head">
+                      <p class="field-title" id="vehicle-title">vehicle</p>
+                      <p class="vehicle-note">example photos &middot; unsplash</p>
+                    </div>
+
+                    <div class="vehicle-picker" role="radiogroup" aria-labelledby="vehicle-title" aria-describedby="vehicle-error">
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="sedan">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-sedan.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">sedan</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="suv">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-suv.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">suv</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="pickup">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-pickup.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">pickup</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="coupe">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-coupe.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">coupe</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="van">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-van.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">van</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+
+                      <label class="vehicle-card">
+                        <input type="radio" name="vehicle" value="other">
+                        <span class="vehicle-card-media">
+                          <img src="../assets/images/vehicles/vehicle-other.webp" alt="" width="800" height="533">
+                        </span>
+                        <span class="vehicle-card-foot">
+                          <span class="vehicle-card-name">other</span>
+                          <span class="vehicle-dot" aria-hidden="true"></span>
+                        </span>
+                      </label>
+                    </div>
+
+                    <p class="field-error" id="vehicle-error"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend class="label">02 / date &amp; time</legend>
+
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div class="field">
+                    <label for="date">date</label>
+                    <input id="date" name="date" type="date">
+                    <p class="field-error"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="time">time</label>
+                    <input id="time" name="time" type="time" step="900">
+                    <p class="field-error"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend class="label">03 / your details</legend>
+
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div class="field sm:col-span-2">
+                    <label for="name">full name</label>
+                    <input id="name" name="name" type="text" autocomplete="name">
+                    <p class="field-error"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="phone">phone</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel">
+                    <p class="field-error"></p>
+                  </div>
+
+                  <div class="field">
+                    <label for="email">email</label>
+                    <input id="email" name="email" type="email" autocomplete="email">
+                    <p class="field-error"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="mt-10 flex flex-wrap items-center gap-5">
+                <button class="btn btn-dark" type="submit">confirm booking <span aria-hidden="true">&nearr;</span></button>
+                <p class="text-[0.75rem] text-[var(--quiet)]">all fields are required.</p>
+              </div>
+            </form>
+
+            <!-- confirmation -->
+            <div class="booking-confirmation" id="booking-confirmation" hidden>
+              <p class="label">booking confirmed</p>
+              <h2 class="display mt-5 text-[clamp(2rem,4.4vw,3.2rem)]" id="confirmation-heading" tabindex="-1">
+                thank you, <span id="confirm-name">friend</span>.
+              </h2>
+              <p class="mt-4 text-[0.9rem] leading-relaxed text-[var(--quiet)]">
+                your appointment is noted. here are the details:
+              </p>
+
+              <dl class="confirm-list mt-8">
+                <dt>package</dt>
+                <dd id="confirm-package"></dd>
+                <dt>vehicle</dt>
+                <dd id="confirm-vehicle"></dd>
+                <dt>date</dt>
+                <dd id="confirm-date"></dd>
+                <dt>time</dt>
+                <dd id="confirm-time"></dd>
+                <dt>name</dt>
+                <dd id="confirm-fullname"></dd>
+                <dt>phone</dt>
+                <dd id="confirm-phone"></dd>
+                <dt>email</dt>
+                <dd id="confirm-email"></dd>
+              </dl>
+
+              <div class="mt-9 flex flex-wrap gap-3">
+                <button class="btn btn-line" type="button" id="book-another">book another appointment</button>
+                <a class="btn btn-dark" href="appointments.html">my appointments</a>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- aside -->
+          <aside class="lg:col-span-5" data-reveal>
+            <div class="booking-aside">
+              <p class="label">what happens next</p>
+
+              <ol class="booking-steps mt-6">
+                <li><span>01</span> pick a package &amp; vehicle</li>
+                <li><span>02</span> choose a date &amp; time</li>
+                <li><span>03</span> leave your details &amp; confirm</li>
+              </ol>
+
+              <div class="mt-10 border-t border-[var(--line)] pt-8">
+                <p class="label">prices</p>
+                <dl class="price-list mt-5">
+                  <div><dt>basic wash</dt><dd>N10,000</dd></div>
+                  <div><dt>full detail</dt><dd>N100,000</dd></div>
+                  <div><dt>premium detail</dt><dd>N300,000</dd></div>
+                </dl>
+                <a class="text-link mt-6 inline-block" href="packages.html">see what's included &nearr;</a>
+              </div>
+
+              <div class="mt-10 border-t border-[var(--line)] pt-8">
+                <p class="label">questions?</p>
+                <p class="mt-4 text-[0.9rem] leading-relaxed text-[var(--quiet)]">
+                  call us on <a class="text-link" href="tel:+2341234567">(+234) 123-4567</a>
+                  or visit the <a class="text-link" href="contact.html">contact page</a>.
+                </p>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- footer -->
-  <footer>
-    <p>&copy; 2026 shinepro autocare</p>
+  <footer class="site-footer">
+    <div class="mx-auto max-w-[1200px] px-5">
+      <div class="grid gap-10 border-b border-[var(--line-dark)] pb-12 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <p class="brand-name text-[var(--canvas)]">shinepro</p>
+          <p class="mt-3 max-w-[14rem] text-[0.86rem] leading-relaxed">
+            wash &amp; detailing for cars that deserve a slower kind of care.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">explore</p>
+          <div class="footer-links">
+            <a href="packages.html">packages</a>
+            <a href="gallery.html">gallery</a>
+            <a href="booking.html">booking</a>
+            <a href="appointments.html">my appointments</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="footer-heading">visit</p>
+          <p class="text-[0.86rem] leading-relaxed">
+            123 eneka road<br>
+            port harcourt
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">contact</p>
+          <div class="footer-links">
+            <a href="tel:+2341234567">(+234) 123-4567</a>
+            <a href="mailto:hello@shineproautocare.com">hello@shineproautocare.com</a>
+            <a href="contact.html">contact page</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between gap-4 pt-6 text-[0.72rem] text-[#7c7870]">
+        <p>&copy; 2026 shinepro autocare</p>
+        <p>wash &amp; detailing &middot; port harcourt</p>
+      </div>
+    </div>
   </footer>
 
   <script src="../js/main.js"></script>
